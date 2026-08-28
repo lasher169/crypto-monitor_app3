@@ -151,7 +151,7 @@ class AssetState:
     history: Deque[dict] = field(default_factory=lambda: deque(maxlen=HISTORY_CAP))
 
     # --- signal persistence + backtest state ---
-    _raw_buy: bool = False             # raw OBI/CVD BUY (pre-persistence)
+    raw_buy: bool = False             # raw OBI/CVD BUY (pre-persistence)
     _buy_streak: int = 0              # consecutive eval cycles raw_buy held
     open_signals: Deque[Tuple[float, float]] = field(
         default_factory=deque                  # (entry_ts_s, entry_price) in flight
